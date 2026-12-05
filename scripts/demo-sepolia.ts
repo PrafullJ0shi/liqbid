@@ -17,7 +17,7 @@ async function main() {
   });
   const d = await deployments.get("LiqBid");
   const game = await ethers.getContractAt("LiqBid", d.address);
-  await fhevm.initializeCLIAPI();
+  await fhevm.initializeCLIApi();
   for (const p of players) {
     if ((await ethers.provider.getBalance(p.address)) < ethers.parseEther("0.004")) {
       await (await host.sendTransaction({ to: p.address, value: ethers.parseEther("0.005") })).wait();

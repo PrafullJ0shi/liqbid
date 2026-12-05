@@ -35,7 +35,7 @@ task("liqbid:settle", "Close a finished round and settle it with the relayer's p
       console.log(`close: ${tx.hash}`);
       await tx.wait();
     }
-    await hre.fhevm.initializeCLIAPI();
+    await hre.fhevm.initializeCLIApi();
     const h = await c.roundHandles(id);
     const res = await hre.fhevm.publicDecrypt([h.highBid, h.leader, h.value]);
     const tx = await c.settle(id, res.abiEncodedClearValues, res.decryptionProof);
